@@ -1,0 +1,34 @@
+---
+layout: default
+title: Add an opportunity
+permalink: /add/
+noindex: true
+---
+<div class="wrap page-head"><h1>Add an opportunity</h1><p>For the site owner. Fill this in, press Publish, then press the green Commit button on GitHub. The page goes live a minute or two later.</p></div>
+<div class="wrap">
+<form class="form" id="add" data-repo="{{ site.repo }}" data-branch="{{ site.branch }}" data-site="{{ '/' | absolute_url }}" novalidate>
+  <label class="full">Title<input name="title" maxlength="120" required></label>
+  <label>Type<select name="type_of"><option value="scholarship">Scholarship</option><option value="internship">Internship</option><option value="job">Job</option><option value="program">Program (exchange, volunteering, course)</option></select></label>
+  <label>Organisation<input name="organisation" required></label>
+  <label>Country<input name="country" list="countries" required placeholder="For example Germany"></label>
+  <label>Funding<select name="funding"><option>Fully funded</option><option>Partly funded</option><option>Tuition only</option><option>Paid</option><option>Unpaid</option></select></label>
+  <label>Opens <small>Leave empty if already open</small><input name="opens" type="date"></label>
+  <label>Deadline <small>Leave empty if there is no fixed deadline</small><input name="deadline" type="date"></label>
+  <label>Closing time or note <small>Optional</small><input name="deadline_note" placeholder="23:59 Geneva time"></label>
+  <label>Who can apply, in a few words<input name="eligible" placeholder="All nationalities"></label>
+  <fieldset class="full"><legend>Level</legend><label><input type="checkbox" name="level" value="Bachelor">Bachelor</label><label><input type="checkbox" name="level" value="Master">Master</label><label><input type="checkbox" name="level" value="PhD">PhD</label><label><input type="checkbox" name="level" value="Graduate">Graduate</label><label><input type="checkbox" name="level" value="Professional">Professional</label></fieldset>
+  <label class="full">Official link <small>Always the organisation's own website</small><input name="apply_url" type="url" required placeholder="https://"></label>
+  <label class="full">Summary <small>One sentence, shown when the link is shared</small><input name="summary" maxlength="180" required></label>
+  <label class="full">What you get <small>One per line</small><textarea name="get"></textarea></label>
+  <label class="full">Who can apply <small>One per line</small><textarea name="who"></textarea></label>
+  <label class="full">How to apply <small>One step per line</small><textarea name="how"></textarea></label>
+  <p class="msg full" role="alert" data-msg></p>
+  <div class="row full"><button class="btn">Publish on GitHub</button><button type="button" class="btn alt" data-caption>Copy Instagram caption</button></div>
+  <datalist id="countries">{% assign cs = site.opportunities | map: "country" | uniq | sort %}{% for c in cs %}<option value="{{ c | escape }}">{% endfor %}</datalist>
+</form>
+<h2>Your opportunities</h2>
+<table class="manage"><thead><tr><th>Title</th><th>Status</th><th>Change</th></tr></thead><tbody>
+{% assign all = site.opportunities | sort: "posted" | reverse %}{% for o in all %}<tr data-slug="{{ o.slug | escape }}" data-opens="{{ o.opens | date: '%Y-%m-%d' }}" data-deadline="{{ o.deadline | date: '%Y-%m-%d' }}"><td><a href="{{ o.url | relative_url }}">{{ o.title | escape }}</a></td><td data-status></td><td><a href="https://github.com/{{ site.repo }}/edit/{{ site.branch }}/{{ o.path }}">Edit</a> &nbsp; <a href="https://github.com/{{ site.repo }}/delete/{{ site.branch }}/{{ o.path }}">Delete</a></td></tr>
+{% endfor %}</tbody></table>
+</div>
+<script defer src="{{ '/assets/js/add.js' | relative_url }}"></script>

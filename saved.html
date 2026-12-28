@@ -1,0 +1,14 @@
+---
+layout: default
+title: Saved opportunities
+permalink: /saved/
+nav: saved
+noindex: true
+---
+<div class="wrap page-head"><h1>Saved opportunities</h1><p>Your list is kept in this browser only. It won't appear on your other devices.</p></div>
+<div class="wrap board" data-board="saved">
+  <p class="count" data-count aria-live="polite"></p>
+  <div class="list">{% for o in site.opportunities %}{% include ticket.html o=o %}{% endfor %}</div>
+  <div class="empty" data-empty hidden><h2>You haven't saved anything yet</h2><p>Tap the bookmark on any opportunity to keep it here.</p><a class="btn" href="{{ '/' | relative_url }}">See open opportunities</a></div>
+  <button type="button" class="btn more" data-more hidden>Show more</button>
+</div>

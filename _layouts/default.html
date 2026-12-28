@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if page.title and page.home != true -%}{%- assign t = page.title | append: " | " | append: site.title -%}{%- else -%}{%- assign t = site.title | append: " | Scholarships, internships and jobs abroad" -%}{%- endif -%}
+{%- assign d = page.summary | default: page.description | default: site.description -%}
+<title>{{ t | escape }}</title>
+<meta name="description" content="{{ d | strip_html | escape }}">
+<link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{% if page.type_of and page.deadline %}Deadline {{ page.deadline | date: '%-d %B %Y' }}. {% endif %}{{ d | strip_html | escape }}">
+<meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:image" content="{{ '/assets/img/share.png' | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+{% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+<meta name="theme-color" content="#2536C8">
+<link rel="icon" href="{{ '/assets/img/icon-64.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/assets/img/icon-180.png' | relative_url }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/bricolage.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/mark.svg' | relative_url }}" alt="" width="52" height="45"><span>Opportunity<i>Nest</i></span></a>
+  <nav aria-label="Main">
+    <a href="{{ '/' | relative_url }}"{% if page.nav == 'open' %} aria-current="page"{% endif %}>Open</a>
+    <a href="{{ '/closed/' | relative_url }}"{% if page.nav == 'closed' %} aria-current="page"{% endif %}>Closed</a>
+    <a href="{{ '/saved/' | relative_url }}"{% if page.nav == 'saved' %} aria-current="page"{% endif %}>Saved<span data-saved-count></span></a>
+    <a href="{{ '/about/' | relative_url }}"{% if page.nav == 'about' %} aria-current="page"{% endif %}>About</a>
+  </nav>
+</div></header>
+<main id="main">{{ content }}</main>
+<footer class="foot"><div class="wrap">
+  <div><p class="foot-name">{{ site.title }}</p><p>We share opportunities run by other organisations. Always confirm the details on the official page before you apply.</p></div>
+  <ul>
+    {% if site.instagram != "" %}<li><a href="{{ site.instagram }}">Instagram</a></li>{% endif %}
+    {% if site.youtube != "" %}<li><a href="{{ site.youtube }}">YouTube</a></li>{% endif %}
+    {% if site.facebook != "" %}<li><a href="{{ site.facebook }}">Facebook</a></li>{% endif %}
+    <li><a href="mailto:{{ site.email }}">Email us</a></li>
+    <li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
+  </ul>
+</div></footer>
+<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

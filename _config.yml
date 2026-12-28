@@ -1,0 +1,23 @@
+# Site settings. Change the values after the colon, keep the names.
+title: OpportunityNest
+description: Scholarships, internships and jobs abroad, with clear deadlines and official links.
+url: https://opportunitynestglobal.github.io
+baseurl: ""
+email: opportunitynestglobal@gmail.com
+repo: opportunitynestglobal/opportunitynestglobal.github.io
+branch: main
+
+# Social links. Leave one empty ("") and it stays hidden.
+instagram: https://www.instagram.com/opportunitynestglobal
+youtube: ""
+facebook: ""
+
+future: true
+collections:
+  opportunities:
+    output: true
+    permalink: /opportunities/:name/
+defaults:
+  - scope: { path: "", type: opportunities }
+    values: { layout: opportunity }
+exclude: [README.md]

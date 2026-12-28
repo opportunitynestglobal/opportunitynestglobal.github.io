@@ -1,0 +1,14 @@
+---
+layout: default
+title: Closed opportunities
+description: Opportunities whose deadline has passed. Many open again each year, so use them to prepare early.
+permalink: /closed/
+nav: closed
+---
+<div class="wrap page-head"><h1>Closed opportunities</h1><p>The deadline has passed for these. Many open again around the same time each year, so save the ones you want and prepare early.</p></div>
+<div class="wrap board" data-board="closed">
+  <p class="count" data-count aria-live="polite"></p>
+  <div class="list">{% for o in site.opportunities %}{% include ticket.html o=o %}{% endfor %}</div>
+  <div class="empty" data-empty hidden><h2>No closed opportunities yet</h2><p>Opportunities move here the day after their deadline.</p></div>
+  <button type="button" class="btn more" data-more hidden>Show more</button>
+</div>

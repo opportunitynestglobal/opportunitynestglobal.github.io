@@ -1,0 +1,6 @@
+---
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>{{ site.title | xml_escape }}</title><link>{{ '/' | absolute_url }}</link><description>{{ site.description | xml_escape }}</description>
+{% assign all = site.opportunities | sort: "posted" | reverse %}{% for o in all limit: 30 %}<item><title>{{ o.title | xml_escape }}</title><link>{{ o.url | absolute_url }}</link><guid>{{ o.url | absolute_url }}</guid><pubDate>{{ o.posted | date_to_rfc822 }}</pubDate><description>{% if o.deadline %}Deadline {{ o.deadline | date: '%-d %B %Y' }}. {% endif %}{{ o.summary | xml_escape }}</description></item>
+{% endfor %}</channel></rss>

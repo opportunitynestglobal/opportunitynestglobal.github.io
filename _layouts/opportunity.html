@@ -1,0 +1,44 @@
+---
+layout: default
+---
+<div class="wrap post" data-post data-id="{{ page.slug | escape }}" data-title="{{ page.title | escape }}" data-opens="{{ page.opens | date: '%Y-%m-%d' }}" data-deadline="{{ page.deadline | date: '%Y-%m-%d' }}" data-note="{{ page.deadline_note | escape }}">
+  <p class="crumb"><a href="{{ '/' | relative_url }}">All open opportunities</a></p>
+  <div class="post-grid">
+    <header class="post-head">
+      <p class="kind">{{ page.type_of | capitalize | escape }}</p>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="lead">{{ page.summary | escape }}</p>
+    </header>
+    <aside class="pass" aria-label="Key facts">
+      <div class="stub" data-stub><b>{% if page.deadline %}{{ page.deadline | date: '%-d %b' }}{% else %}Open{% endif %}</b><span>{% if page.deadline %}deadline{% else %}all year{% endif %}</span></div>
+      <dl>
+        {% if page.opens %}<div><dt>Opens</dt><dd>{{ page.opens | date: '%-d %B %Y' }}</dd></div>{% endif %}
+        <div><dt>Deadline</dt><dd>{% if page.deadline %}{{ page.deadline | date: '%-d %B %Y' }}{% if page.deadline_note %}, {{ page.deadline_note | escape }}{% endif %}{% else %}{{ page.deadline_note | default: 'No fixed deadline' | escape }}{% endif %}</dd></div>
+        <div><dt>Offered by</dt><dd>{{ page.organisation | escape }}</dd></div>
+        <div><dt>Where</dt><dd>{{ page.country | escape }}</dd></div>
+        {% if page.level %}<div><dt>Level</dt><dd>{{ page.level | join: ', ' | escape }}</dd></div>{% endif %}
+        {% if page.funding %}<div><dt>Funding</dt><dd>{{ page.funding | escape }}</dd></div>{% endif %}
+        {% if page.eligible %}<div><dt>Open to</dt><dd>{{ page.eligible | escape }}</dd></div>{% endif %}
+      </dl>
+      <a class="btn" data-apply href="{{ page.apply_url | escape }}" target="_blank" rel="noopener">Go to the official page</a>
+      <div class="acts">
+        <button type="button" data-save="{{ page.slug | escape }}" aria-pressed="false">Save</button>
+        {% if page.deadline %}<button type="button" data-ics>Add to calendar</button>{% endif %}
+        <a data-wa href="https://wa.me/?text={{ page.title | append: ' ' | url_encode }}{{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
+        <button type="button" data-copy>Copy link</button>
+      </div>
+    </aside>
+    <div class="prose">
+      <div class="closed-note" data-closed-note hidden></div>
+      {{ content }}
+      <p class="checked">Added {{ page.posted | date: '%-d %B %Y' }}. Dates and rules can change, so confirm them on the official page. <a href="mailto:{{ site.email }}?subject={{ page.title | prepend: 'Correction: ' | url_encode | replace: '+', '%20' }}">Tell us if something is wrong</a>.</p>
+    </div>
+  </div>
+  <section class="similar" data-similar hidden>
+    <h2>More open {{ page.type_of }}s</h2>
+    <div class="list">
+    {%- assign sorted = site.opportunities | where: "type_of", page.type_of | sort: "posted" | reverse -%}
+    {%- for o in sorted limit: 24 -%}{%- if o.url != page.url -%}{% include ticket.html o=o %}{%- endif -%}{%- endfor -%}
+    </div>
+  </section>
+</div>

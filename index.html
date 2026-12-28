@@ -1,0 +1,33 @@
+---
+layout: default
+title: OpportunityNest
+home: true
+nav: open
+---
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Scholarships, internships and jobs abroad</h1>
+    <p>See how many days you have left, then apply on the official page.</p>
+    <form class="search" role="search" data-search><label class="sr" for="q">Search opportunities</label><input id="q" type="search" placeholder="Country or keyword" autocomplete="off"><button>Search</button></form>
+  </div>
+  <img src="{{ '/assets/img/mark.svg' | relative_url }}" alt="" width="360" height="312">
+</div></section>
+<div class="wrap board" data-board="open">
+  <div class="types" role="group" aria-label="Type">
+    <button type="button" data-type="" aria-pressed="true">All<span></span></button>
+    <button type="button" data-type="scholarship" aria-pressed="false">Scholarships<span></span></button>
+    <button type="button" data-type="internship" aria-pressed="false">Internships<span></span></button>
+    <button type="button" data-type="job" aria-pressed="false">Jobs<span></span></button>
+    <button type="button" data-type="program" aria-pressed="false">Programs<span></span></button>
+  </div>
+  <div class="filters">
+    <label>Country<select data-filter="country"><option value="">Any country</option></select></label>
+    <label>Level<select data-filter="level"><option value="">Any level</option></select></label>
+    <label>Funding<select data-filter="funding"><option value="">Any funding</option></select></label>
+    <label>Sort by<select data-sort><option value="deadline">Closing first</option><option value="newest">Newest first</option></select></label>
+  </div>
+  <p class="count" data-count aria-live="polite"></p>
+  <div class="list">{% assign all = site.opportunities | sort: "posted" | reverse %}{% for o in all %}{% include ticket.html o=o %}{% endfor %}</div>
+  <div class="empty" data-empty hidden><h2>Nothing open here right now</h2><p>Try fewer filters, or look at <a href="{{ '/closed/' | relative_url }}">closed opportunities</a>. Many open again each year.</p><button type="button" class="btn" data-clear>Clear filters</button></div>
+  <button type="button" class="btn more" data-more hidden>Show more</button>
+</div>
