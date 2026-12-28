@@ -16,6 +16,7 @@
 <meta property="og:image" content="{{ '/assets/img/share.png' | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
 {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+<meta name="copyright" content="© {{ site.title }}. All rights reserved.">
 <meta name="theme-color" content="#2536C8">
 <link rel="icon" href="{{ '/assets/img/icon-64.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/img/icon-180.png' | relative_url }}">
@@ -45,7 +46,10 @@
     {% if site.facebook != "" %}<li><a href="{{ site.facebook }}">Facebook</a></li>{% endif %}
     <li><a href="mailto:{{ site.email }}">Email us</a></li>
     <li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
+    <li><a href="{{ '/copyright/' | relative_url }}">Copyright</a></li>
   </ul>
+  {%- assign y = site.time | date: '%Y' %}
+  <p class="legal">© 2026{% if y != '2026' %}–{{ y }}{% endif %} {{ site.title }}. All rights reserved.</p>
 </div></footer>
 <div class="toast" role="status" aria-live="polite"></div>
 </body>

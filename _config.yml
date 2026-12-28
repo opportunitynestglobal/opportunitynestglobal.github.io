@@ -20,4 +20,4 @@ collections:
 defaults:
   - scope: { path: "", type: opportunities }
     values: { layout: opportunity }
-exclude: [README.md]
+exclude: [README.md, LICENSE]

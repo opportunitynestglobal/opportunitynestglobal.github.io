@@ -128,3 +128,4 @@ body{font-size:16.5px}
 .prose.about{padding-top:32px}
 .prose>p+h2:first-of-type{margin-top:28px}
 .form label{align-content:end}.form small{font-size:.9rem}
+.foot .legal{flex-basis:100%;max-width:none;border-top:1px solid #38427F;padding-top:16px;font-size:.95rem}

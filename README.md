@@ -17,3 +17,6 @@ Nothing to do. From the day after the deadline, an opportunity is listed under C
 
 ## Social links
 Edit `_config.yml`. Put the full address between the quotes after `youtube:` or `facebook:`.
+
+## Copyright
+© 2026 OpportunityNest. All rights reserved. This is not open source: see [LICENSE](LICENSE).
