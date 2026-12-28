@@ -3,7 +3,7 @@ title: "JSPS-UNU Postdoctoral Fellowship 2027"
 type_of: job
 organisation: "United Nations University (UNU-IAS)"
 country: "Japan"
-level: ["Professional"]
+level: ["Postdoc"]
 funding: "Paid"
 eligible: "Citizens of countries with diplomatic relations with Japan, except Japanese nationals and permanent residents"
 deadline: 2027-01-31
