@@ -16,7 +16,7 @@ Use the links at the bottom of the same page. If a deadline is extended, change 
 Nothing to do. From the day after the deadline, an opportunity is listed under Closed instead of Open. Each visitor's browser works this out from the date.
 
 ## Social links
-Edit `_config.yml`. Put the full address between the quotes after `youtube:` or `facebook:`.
+Edit `_config.yml`. Put the full address between the quotes after `youtube:`, `facebook:` or `whatsapp:`.
 
 ## Copyright
 © 2026 OpportunityNest. All rights reserved. This is not open source: see [LICENSE](LICENSE).
