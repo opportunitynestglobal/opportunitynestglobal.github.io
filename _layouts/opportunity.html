@@ -35,7 +35,7 @@ layout: default
     </div>
   </div>
   <section class="similar" data-similar hidden>
-    <h2>More open {{ page.type_of }}s</h2>
+    <h2>More open {% if page.type_of == "admission" %}Master's admissions{% else %}{{ page.type_of }}s{% endif %}</h2>
     <div class="list">
     {%- assign sorted = site.opportunities | where: "type_of", page.type_of | sort: "posted" | reverse -%}
     {%- for o in sorted limit: 24 -%}{%- if o.url != page.url -%}{% include ticket.html o=o %}{%- endif -%}{%- endfor -%}
