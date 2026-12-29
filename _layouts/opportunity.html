@@ -24,7 +24,7 @@ layout: default
       <div class="acts">
         <button type="button" data-save="{{ page.slug | escape }}" aria-pressed="false">Save</button>
         {% if page.deadline %}<button type="button" data-ics>Add to calendar</button>{% endif %}
-        <a data-wa href="https://wa.me/?text={{ page.title | append: ' ' | url_encode }}{{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
+        {% if site.whatsapp != "" %}<a href="{{ site.whatsapp }}" target="_blank" rel="noopener">WhatsApp channel</a>{% endif %}
         <button type="button" data-copy>Copy link</button>
       </div>
     </aside>
