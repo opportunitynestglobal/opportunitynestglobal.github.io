@@ -129,3 +129,4 @@ body{font-size:16.5px}
 .prose>p+h2:first-of-type{margin-top:28px}
 .form label{align-content:end}.form small{font-size:.9rem}
 .foot .legal{flex-basis:100%;max-width:none;border-top:1px solid #476B5A;padding-top:16px;font-size:.95rem}
+@media(min-width:821px){.types{flex-wrap:wrap}}

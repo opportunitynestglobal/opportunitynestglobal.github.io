@@ -1,11 +1,12 @@
 ---
 layout: default
 ---
+{%- include group.html i=page -%}{%- assign pgrp = grp -%}{%- assign pplural = gplural -%}
 <div class="wrap post" data-post data-id="{{ page.slug | escape }}" data-title="{{ page.title | escape }}" data-opens="{{ page.opens | date: '%Y-%m-%d' }}" data-deadline="{{ page.deadline | date: '%Y-%m-%d' }}" data-note="{{ page.deadline_note | escape }}">
   <p class="crumb"><a href="{{ '/' | relative_url }}">All open opportunities</a></p>
   <div class="post-grid">
     <header class="post-head">
-      <p class="kind">{{ page.type_of | capitalize | escape }}</p>
+      <p class="kind">{{ glabel | escape }}</p>
       <h1>{{ page.title | escape }}</h1>
       <p class="lead">{{ page.summary | escape }}</p>
     </header>
@@ -35,10 +36,11 @@ layout: default
     </div>
   </div>
   <section class="similar" data-similar hidden>
-    <h2>More open {% if page.type_of == "admission" %}Master's admissions{% else %}{{ page.type_of }}s{% endif %}</h2>
+    <h2>More open {{ pplural }}</h2>
     <div class="list">
     {%- assign sorted = site.opportunities | where: "type_of", page.type_of | sort: "posted" | reverse -%}
-    {%- for o in sorted limit: 24 -%}{%- if o.url != page.url -%}{% include ticket.html o=o %}{%- endif -%}{%- endfor -%}
+    {%- assign shown = 0 -%}
+    {%- for o in sorted -%}{%- include group.html i=o -%}{%- if o.url != page.url and grp == pgrp and shown < 24 -%}{%- assign shown = shown | plus: 1 -%}{% include ticket.html o=o %}{%- endif -%}{%- endfor -%}
     </div>
   </section>
 </div>

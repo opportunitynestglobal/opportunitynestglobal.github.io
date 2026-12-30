@@ -1,0 +1,15 @@
+{%- comment -%}
+Sorts an opportunity into a tab. Sets grp (tab), glabel (small label) and gplural.
+A "job" becomes PhD or Postdoc by its level or title. Everything else stays as type_of.
+{%- endcomment -%}
+{%- assign gi = include.i -%}
+{%- assign grp = gi.type_of -%}{%- assign glabel = gi.type_of | capitalize -%}{%- assign gplural = gi.type_of | append: 's' -%}
+{%- assign gt = gi.title | downcase -%}
+{%- if gi.type_of == "admission" -%}{%- assign gplural = "Master's admissions" -%}{%- endif -%}
+{%- if gi.type_of == "job" -%}
+  {%- if gt contains "postdoc" or gi.level contains "Postdoc" -%}{%- assign grp = "postdoc" -%}{%- assign glabel = "Postdoc" -%}{%- assign gplural = "postdocs" -%}
+  {%- elsif gi.level contains "PhD" -%}{%- assign grp = "phd" -%}{%- assign glabel = "PhD" -%}{%- assign gplural = "PhD positions" -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign gtabs = grp -%}
+{%- if gi.type_of == "scholarship" and gi.level.size == 1 and gi.level contains "PhD" -%}{%- assign gtabs = "scholarship phd" -%}{%- endif -%}

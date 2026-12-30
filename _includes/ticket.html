@@ -1,8 +1,9 @@
 {%- assign o = include.o -%}
+{%- include group.html i=o -%}
 {%- assign u = o.url | relative_url -%}
-<article class="ticket" data-id="{{ o.slug | escape }}" data-url="{{ u }}" data-type="{{ o.type_of | escape }}" data-country="{{ o.country | escape }}" data-level="{{ o.level | join: '|' | escape }}" data-funding="{{ o.funding | escape }}" data-posted="{{ o.posted | date: '%Y-%m-%d' }}" data-opens="{{ o.opens | date: '%Y-%m-%d' }}" data-deadline="{{ o.deadline | date: '%Y-%m-%d' }}">
+<article class="ticket" data-id="{{ o.slug | escape }}" data-url="{{ u }}" data-type="{{ gtabs | escape }}" data-country="{{ o.country | escape }}" data-level="{{ o.level | join: '|' | escape }}" data-funding="{{ o.funding | escape }}" data-posted="{{ o.posted | date: '%Y-%m-%d' }}" data-opens="{{ o.opens | date: '%Y-%m-%d' }}" data-deadline="{{ o.deadline | date: '%Y-%m-%d' }}">
   <div class="ticket-main">
-    <p class="kind">{{ o.type_of | capitalize | escape }}</p>
+    <p class="kind">{{ glabel | escape }}</p>
     <h3><a href="{{ u }}">{{ o.title | escape }}</a></h3>
     <p class="org">{{ o.organisation | escape }}, {{ o.country | escape }}</p>
     <p class="facts">{% if o.funding %}<span>{{ o.funding | escape }}</span>{% endif %}{% if o.level %}<span>{{ o.level | join: ', ' | escape }}</span>{% endif %}</p>
