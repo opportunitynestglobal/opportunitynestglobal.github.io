@@ -70,7 +70,7 @@
   var items = $$('.ticket').map(function (el) {
     var s = status(el.dataset.opens, el.dataset.deadline);
     el.dataset.state = s.state; stub($('[data-stub]', el), s);
-    return { el: el, s: s, d: el.dataset, text: norm(el.querySelector('.ticket-main').textContent) };
+    return { el: el, s: s, d: el.dataset, text: norm(el.querySelector('.ticket-main').textContent + ' ' + (el.dataset.words || '')) };
   });
   function norm(t) { t = t.toLowerCase(); return t.normalize ? t.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : t; }
 
