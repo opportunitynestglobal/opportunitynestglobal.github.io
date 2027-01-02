@@ -34,6 +34,7 @@
     <a href="{{ '/' | relative_url }}"{% if page.nav == 'open' %} aria-current="page"{% endif %}>Open</a>
     <a href="{{ '/closed/' | relative_url }}"{% if page.nav == 'closed' %} aria-current="page"{% endif %}>Closed</a>
     <a href="{{ '/saved/' | relative_url }}"{% if page.nav == 'saved' %} aria-current="page"{% endif %}>Saved<span data-saved-count></span></a>
+    <a href="{{ '/samples/' | relative_url }}"{% if page.nav == 'samples' %} aria-current="page"{% endif %}>Samples</a>
     <a href="{{ '/about/' | relative_url }}"{% if page.nav == 'about' %} aria-current="page"{% endif %}>About</a>
   </nav>
 </div></header>

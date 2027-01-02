@@ -1,0 +1,31 @@
+---
+layout: default
+title: Sample documents
+description: Sample CVs, cover letters and research proposals for people who have a password from us.
+permalink: /samples/
+nav: samples
+---
+{%- assign locked = site.static_files | where: "extname", ".locked" | sort: "name" | last -%}
+<div class="wrap page-head"><h1>Sample documents</h1><p>CVs, cover letters, research proposals and other examples to help you write your own. You need a password from us to open them.</p></div>
+<div class="wrap vault" data-vault="{% if locked %}{{ locked.path | relative_url | escape }}{% endif %}">
+{% if locked %}
+  <form class="lockbox" data-unlock>
+    <h2>These documents are locked</h2>
+    <label for="pw">Password</label>
+    <div class="pw"><input id="pw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" class="btn alt" data-show aria-pressed="false">Show</button></div>
+    <button class="btn">Open the documents</button>
+    <p class="msg" role="alert" data-msg></p>
+    <p class="hint">No password yet? Ask us at <a href="mailto:{{ site.email }}?subject=Sample%20documents">{{ site.email }}</a>{% if site.instagram != "" %} or on <a href="{{ site.instagram }}">Instagram</a>{% endif %}.</p>
+  </form>
+  <div data-open hidden>
+    <p class="count" data-count tabindex="-1"></p>
+    <div data-docs></div>
+    <p class="hint">Use these as examples and write your own text. Please don't share the files or the password.</p>
+    <button type="button" class="btn alt" data-lock>Lock again</button>
+  </div>
+  <noscript><p>Please turn on JavaScript to open the documents.</p></noscript>
+{% else %}
+  <div class="empty"><h2>No documents here yet</h2><p>We are preparing the first samples. Please come back soon.</p><a class="btn" href="{{ '/' | relative_url }}">See open opportunities</a></div>
+{% endif %}
+</div>
+<script defer src="{{ '/assets/js/samples.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

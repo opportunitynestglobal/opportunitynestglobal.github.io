@@ -1,0 +1,45 @@
+---
+layout: default
+title: Manage sample documents
+permalink: /samples/manage/
+noindex: true
+---
+{%- assign locked = site.static_files | where: "extname", ".locked" | sort: "name" | last -%}
+<div class="wrap page-head"><h1>Manage sample documents</h1><p>For the site owner. Your documents are locked on this device, and only the locked file goes to GitHub.</p></div>
+<div class="wrap vault" data-manage="{% if locked %}{{ locked.path | relative_url | escape }}{% endif %}" data-upload="https://github.com/{{ site.repo }}/upload/{{ site.branch }}/assets/vault">
+{% if locked %}
+  <form class="lockbox" data-load>
+    <h2>1. Open the documents you have now</h2>
+    <label for="old">Current password</label>
+    <div class="pw"><input id="old" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" class="btn alt" data-show aria-pressed="false">Show</button></div>
+    <button class="btn">Open</button>
+    <p class="msg" role="alert" data-msg></p>
+    <p class="hint">Forgot it? You can start again with an empty list. Add your documents again and choose a new password.</p>
+    <button type="button" class="btn alt" data-fresh>Start with an empty list</button>
+  </form>
+{% endif %}
+  <form class="lockbox wide" data-make{% if locked %} hidden{% endif %}>
+    <h2>Add your documents</h2>
+    <p class="hint">PDF works best. Remove names, photos, phone numbers and addresses first, and only share someone else's document if they agreed.</p>
+    <label for="files">Choose files</label>
+    <input id="files" type="file" multiple accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.ppt,.pptx,.xls,.xlsx,.png,.jpg,.jpeg">
+    <div data-rows></div>
+    <p class="count" data-size></p>
+    <h2>Choose the password</h2>
+    <p class="hint">Everyone you give it to can open all documents. Write it down: nobody can recover it, not even us.</p>
+    <label for="new">Password, at least 12 characters</label>
+    <div class="pw"><input id="new" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" class="btn alt" data-gen>Make one for me</button><button type="button" class="btn alt" data-copypw>Copy</button></div>
+    <h2>Lock and publish</h2>
+    <button class="btn">Lock the documents</button>
+    <p class="msg" role="alert" data-msg></p>
+    <div data-next hidden>
+      <ol>
+        <li>The file <b data-name></b> is now in your Downloads folder.</li>
+        <li>Open the GitHub page with the button below and drag that file into it.</li>
+        <li>Press the green <b>Commit changes</b> button. The documents are online after a minute or two.</li>
+      </ol>
+      <a class="btn" data-go target="_blank" rel="noopener">Open the GitHub page</a>
+    </div>
+  </form>
+</div>
+<script defer src="{{ '/assets/js/samples.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

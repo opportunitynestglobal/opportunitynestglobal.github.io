@@ -12,6 +12,14 @@ Anyone can open the form, but only someone signed in with write access to this r
 ## Edit or delete
 Use the links at the bottom of the same page. If a deadline is extended, change the `deadline` date and commit: the opportunity moves back to Open by itself.
 
+## Sample documents (the Samples tab)
+1. Open https://opportunitynestglobal.github.io/samples/manage/ (bookmark it, it isn't in the menu).
+2. Add your files, choose a password and press **Lock the documents**.
+3. Press **Open the GitHub page**, drag in the downloaded `.locked` file and press **Commit changes**.
+
+The newest `.locked` file in `assets/vault` is the one visitors see. Never upload an ordinary PDF or Word file to GitHub: this repository is public.
+To change the password, make a new `.locked` file with a new password. Old versions stay in the history of this repository and still open with the old password.
+
 ## Deadlines
 Nothing to do. From the day after the deadline, an opportunity is listed under Closed instead of Open. Each visitor's browser works this out from the date.
 
