@@ -2,6 +2,7 @@
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>{{ '/' | absolute_url }}</loc></url><url><loc>{{ '/closed/' | absolute_url }}</loc></url><url><loc>{{ '/about/' | absolute_url }}</loc></url><url><loc>{{ '/copyright/' | absolute_url }}</loc></url>
+<url><loc>{{ '/' | absolute_url }}</loc></url><url><loc>{{ '/closed/' | absolute_url }}</loc></url><url><loc>{{ '/blog/' | absolute_url }}</loc></url><url><loc>{{ '/about/' | absolute_url }}</loc></url><url><loc>{{ '/copyright/' | absolute_url }}</loc></url>
 {% for o in site.opportunities %}<url><loc>{{ o.url | absolute_url }}</loc></url>
+{% endfor %}{% for b in site.blog %}<url><loc>{{ b.url | absolute_url }}</loc></url>
 {% endfor %}</urlset>

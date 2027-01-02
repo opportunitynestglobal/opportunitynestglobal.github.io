@@ -1,0 +1,24 @@
+---
+layout: default
+title: Write a blog post
+permalink: /blog/write/
+noindex: true
+---
+<div class="wrap page-head"><h1>Write a blog post</h1><p>For the site owner. Fill this in, press Publish, then press the green Commit button on GitHub. Sign in as {{ site.repo | split: "/" | first }}. The post goes live a minute or two later.</p></div>
+<div class="wrap">
+<form class="form" id="write" data-repo="{{ site.repo }}" data-branch="{{ site.branch }}" novalidate>
+  <label class="full">Title<input name="title" maxlength="120" required></label>
+  <label>Type<select name="kind"><option>Success story</option><option>Guide</option><option>News</option></select></label>
+  <label data-story>Person, country and scholarship <small>Optional</small><input name="person" maxlength="120" placeholder="Sara, Pakistan, DAAD scholarship"></label>
+  <label class="full">Summary <small>One sentence, shown in the list and when the link is shared</small><input name="summary" maxlength="180" required></label>
+  <label class="full">Text <small>Leave an empty line between paragraphs. Start a line with ## for a heading, or with - for a list</small><textarea name="text" class="tall" required></textarea></label>
+  <label class="full tick" data-story><input type="checkbox" name="agreed"><span>This story is true, and the person agreed that we publish it.</span></label>
+  <p class="msg full" role="alert" data-msg></p>
+  <div class="row full"><button class="btn">Publish on GitHub</button></div>
+</form>
+<h2>Your blog posts</h2>
+<table class="manage"><thead><tr><th>Title</th><th>Type</th><th>Change</th></tr></thead><tbody>
+{% assign all = site.blog | sort: "posted" | reverse %}{% for b in all %}<tr data-slug="{{ b.slug | escape }}"><td><a href="{{ b.url | relative_url }}">{{ b.title | escape }}</a></td><td>{{ b.kind | escape }}</td><td><a href="https://github.com/{{ site.repo }}/edit/{{ site.branch }}/{{ b.path }}">Edit</a> &nbsp; <a href="https://github.com/{{ site.repo }}/delete/{{ site.branch }}/{{ b.path }}">Delete</a></td></tr>
+{% endfor %}</tbody></table>
+</div>
+<script defer src="{{ '/assets/js/blog.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

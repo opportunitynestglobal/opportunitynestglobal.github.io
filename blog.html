@@ -1,0 +1,31 @@
+---
+layout: default
+title: Blog
+description: Scholarship success stories and simple guides for students and graduates who want to study or work abroad.
+permalink: /blog/
+nav: blog
+---
+<div class="wrap page-head"><h1>Blog</h1><p>Real scholarship success stories, and simple guides to help you apply.</p></div>
+<div class="wrap blog">
+{%- assign all = site.blog | sort: "posted" | reverse -%}
+{%- assign kinds = "Success story|Guide|News" | split: "|" -%}
+{%- assign heads = "Success stories|Guides|News" | split: "|" -%}
+{%- for k in kinds -%}
+  {%- assign some = all | where: "kind", k -%}
+  {%- if some.size > 0 %}
+  <h2 class="group">{{ heads[forloop.index0] }}</h2>
+  <div class="posts">{% for b in some %}
+    <article class="card">
+      <h3><a href="{{ b.url | relative_url }}">{{ b.title | escape }}</a></h3>
+      <p>{{ b.summary | escape }}</p>
+      <p class="facts"><span>{{ b.posted | date: '%-d %B %Y' }}</span>{% if b.person %}<span>{{ b.person | escape }}</span>{% endif %}</p>
+    </article>{% endfor %}
+  </div>
+  {%- endif -%}
+{%- endfor %}
+  <div class="invite">
+    <h2>Did you win a scholarship?</h2>
+    <p>Your story can help someone who is applying now. Tell us which scholarship you won, what was difficult and what you would do again. We publish it only if you agree, and you choose whether we use your name.</p>
+    <a class="btn" href="mailto:{{ site.email }}?subject=My%20scholarship%20story&amp;body=My%20name%20(or%20%22anonymous%22)%3A%0AMy%20country%3A%0AScholarship%20and%20year%3A%0AWhat%20was%20difficult%3A%0AWhat%20helped%20me%3A%0AMy%20advice%3A%0AMay%20we%20publish%20this%20on%20the%20website%20and%20social%20media%3F%20Yes%20%2F%20No%3A%0A">Send us your story</a>
+  </div>
+</div>

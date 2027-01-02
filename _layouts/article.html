@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<article class="wrap article">
+  <p class="crumb"><a href="{{ '/blog/' | relative_url }}">All blog posts</a></p>
+  <header>
+    <p class="kind">{{ page.kind | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="lead">{{ page.summary | escape }}</p>
+    <p class="facts"><span>{{ page.posted | date: '%-d %B %Y' }}</span>{% if page.person %}<span>{{ page.person | escape }}</span>{% endif %}</p>
+  </header>
+  <div class="prose">{{ content }}</div>
+  <div class="invite">
+    <h2>Find your own opportunity</h2>
+    <p>See which scholarships, Master's programmes, internships and jobs are open now.</p>
+    <a class="btn" href="{{ '/' | relative_url }}">See open opportunities</a>
+  </div>
+</article>

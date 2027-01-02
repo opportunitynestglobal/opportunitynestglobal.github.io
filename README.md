@@ -12,6 +12,12 @@ Anyone can open the form, but only someone signed in with write access to this r
 ## Edit or delete
 Use the links at the bottom of the same page. If a deadline is extended, change the `deadline` date and commit: the opportunity moves back to Open by itself.
 
+## Blog
+1. Open https://opportunitynestglobal.github.io/blog/write/ (bookmark it, it isn't in the menu).
+2. Write the post, press **Publish on GitHub**, then **Commit changes**.
+
+Only publish a success story if it is true and the person agreed.
+
 ## Sample documents (the Samples tab)
 1. Open https://opportunitynestglobal.github.io/samples/manage/ (bookmark it, it isn't in the menu).
 2. Add your files, choose a password and press **Lock the documents**.

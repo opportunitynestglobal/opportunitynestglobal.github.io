@@ -18,7 +18,12 @@ collections:
   opportunities:
     output: true
     permalink: /opportunities/:name/
+  blog:
+    output: true
+    permalink: /blog/:name/
 defaults:
   - scope: { path: "", type: opportunities }
     values: { layout: opportunity }
+  - scope: { path: "", type: blog }
+    values: { layout: article, nav: blog }
 exclude: [README.md, LICENSE]
