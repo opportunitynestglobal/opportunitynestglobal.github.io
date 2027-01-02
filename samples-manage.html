@@ -21,8 +21,13 @@ noindex: true
   <form class="lockbox wide" data-make{% if locked %} hidden{% endif %}>
     <h2>Add your documents</h2>
     <p class="hint">PDF works best. Remove names, photos, phone numbers and addresses first, and only share someone else's document if they agreed.</p>
-    <label for="files">Choose files</label>
-    <input id="files" type="file" multiple accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.ppt,.pptx,.xls,.xlsx,.png,.jpg,.jpeg">
+    <div class="drop" data-drop>
+      <p><b>Drag your PDF files here</b></p>
+      <p>or</p>
+      <button type="button" class="btn" data-pick>Choose files from this device</button>
+      <input id="files" type="file" multiple hidden aria-label="Choose files">
+    </div>
+    <p class="msg" role="status" data-added></p>
     <div data-rows></div>
     <p class="count" data-size></p>
     <h2>Choose the password</h2>

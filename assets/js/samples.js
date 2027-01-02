@@ -137,14 +137,31 @@
       });
       $('[data-fresh]').addEventListener('click', function () { load.hidden = true; mk.hidden = false; });
     }
-    $('#files').addEventListener('change', async function () {
-      var input = this, all = Array.prototype.slice.call(input.files);
+    var input = $('#files'), drop = $('[data-drop]'), added = $('[data-added]');
+    function tell(text, good) { added.className = good ? 'msg ok' : 'msg'; added.textContent = text; }
+    async function add(files) {
+      var all = Array.prototype.slice.call(files), ok = 0, bad = [];
+      if (!all.length) return;
+      tell('Reading your files…', true);
       for (var i = 0; i < all.length; i++) {
         var f = all[i], t = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
-        docs.push({ title: t.charAt(0).toUpperCase() + t.slice(1), kind: guess(f.name), note: '', file: f.name, data: new Uint8Array(await f.arrayBuffer()) });
+        try {
+          if (ext(f.name) === 'locked') throw new Error('this file is already locked');
+          if (f.size > MAX) throw new Error('it is bigger than 20 MB');
+          var data = new Uint8Array(await f.arrayBuffer());
+          if (!data.length) throw new Error('the file is empty');
+          docs.push({ title: t.charAt(0).toUpperCase() + t.slice(1), kind: guess(f.name), note: '', file: f.name, data: data }); ok++;
+        } catch (e) { bad.push(f.name + ' was not added: ' + (/^(this|it|the) /.test(e.message) ? e.message : 'it could not be read. If it is in iCloud or Google Drive, download it to this device first') + '.'); }
       }
-      input.value = ''; stale(); draw();
-    });
+      input.value = ''; $('[data-msg]', mk).textContent = ''; stale(); draw();
+      tell((ok ? ok + (ok === 1 ? ' document' : ' documents') + ' added. Check the title and type below. ' : '') + bad.join(' '), !bad.length);
+    }
+    $('[data-pick]').addEventListener('click', function () { input.click(); });
+    input.addEventListener('change', function () { add(input.files); });
+    ['dragover', 'drop'].forEach(function (n) { document.addEventListener(n, function (e) { e.preventDefault(); }); });
+    ['dragenter', 'dragover'].forEach(function (n) { drop.addEventListener(n, function () { drop.classList.add('on'); }); });
+    ['dragleave', 'drop'].forEach(function (n) { drop.addEventListener(n, function () { drop.classList.remove('on'); }); });
+    drop.addEventListener('drop', function (e) { add(e.dataTransfer.files); });
     nw.addEventListener('input', stale);
     $('[data-gen]').addEventListener('click', function () {
       var abc = 'abcdefghjkmnpqrstuvwxyz23456789', out = '', b = new Uint8Array(1);
@@ -158,7 +175,7 @@
         function stop(t) { var x = new Error(t); x.say = t; throw x; }
         var p = clean(nw.value);
         next.hidden = true;
-        if (!docs.length) stop('Add at least one document first.');
+        if (!docs.length) { tell('Add your files here first.'); drop.scrollIntoView({ block: 'center' }); stop('There are no documents yet. Add your files in the box at the top first.'); };
         if (docs.some(function (d) { return !d.title.trim(); })) stop('Every document needs a title.');
         if (total() > MAX) stop('The documents are more than 20 MB together. Remove one or make the files smaller.');
         if (p.length < 12) stop('Use at least 12 characters, or press "Make one for me".');

@@ -146,3 +146,4 @@ body{font-size:16.5px}
 @media(max-width:640px){.docedit{grid-template-columns:1fr}.docedit .btn{justify-self:start}.top nav{justify-content:space-between;gap:0}.top nav a{padding:0 9px}}
 @media(max-width:350px){.top nav a{padding:0 6px;font-size:.94rem}}
 .lockbox{grid-template-columns:minmax(0,1fr)}.hint{overflow-wrap:anywhere}.pw input{flex-basis:150px;width:auto}[data-open] .count:focus{outline:0}
+.drop{width:100%;text-align:center;border:2px dashed var(--accent);border-radius:14px;background:var(--page);padding:26px 18px;display:grid;gap:8px;justify-items:center}.drop.on{background:var(--tint)}
